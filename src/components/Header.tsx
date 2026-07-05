@@ -96,7 +96,7 @@ export default function Header() {
           className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyanic-400"
         >
           <span className="rounded-lg bg-white px-2 py-1 shadow-sm">
-            <img src="/logo.png" alt={t.brand.logoAlt} className="h-8 w-auto md:h-9" />
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt={t.brand.logoAlt} className="h-8 w-auto md:h-9" />
           </span>
         </a>
 

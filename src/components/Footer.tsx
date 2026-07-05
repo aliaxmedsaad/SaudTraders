@@ -23,7 +23,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <span className="inline-block rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
-              <img src="/logo.png" alt={t.brand.logoAlt} className="h-9 w-auto" />
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt={t.brand.logoAlt} className="h-9 w-auto" />
             </span>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               {t.footer.tagline}

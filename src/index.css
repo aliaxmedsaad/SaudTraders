@@ -1,0 +1,227 @@
+/* EXTERNAL RUNTIME DEPENDENCY (accepted): Google Fonts serves the Urdu
+   Nastaliq webfont, which significantly improves Urdu readability. It is
+   only applied under html[lang="ur"]; English keeps the default sans stack.
+   If Google Fonts is unreachable, the --font-urdu stack falls back to
+   local/system Urdu fonts, so the site stays legible. For a fully
+   offline/self-hosted production build, vendor the woff2 files locally and
+   replace this import with @font-face rules. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Near-black base surfaces */
+  --color-ink-950: #05060a;
+  --color-ink-900: #0a0c14;
+  --color-ink-800: #10131f;
+  --color-ink-700: #1a1e2e;
+
+  /* Brand accents: deep navy, magenta, violet, cyan, amber */
+  --color-navy-700: #16265c;
+  --color-navy-500: #24408f;
+  --color-magenta-500: #e11d8f;
+  --color-magenta-400: #f04fae;
+  --color-violet-500: #8b5cf6;
+  --color-violet-400: #a78bfa;
+  --color-cyanic-400: #22d3ee;
+  --color-amber-450: #f5a623;
+
+  /* Urdu (RTL) type stack — Nastaliq where available, graceful fallback */
+  --font-urdu:
+    "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting",
+    "Segoe UI", "Tahoma", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ---------- Urdu / RTL typography ---------- */
+
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+}
+
+/* Nastaliq stacks glyphs vertically — taller line boxes stop diacritics
+   from clipping. Scoped to text-bearing elements (headings/paragraphs below,
+   links/buttons/list rows here) rather than the whole body, so purely
+   structural elements keep their metrics. */
+html[lang="ur"] a,
+html[lang="ur"] button,
+html[lang="ur"] li {
+  line-height: 2;
+}
+
+/* Nastaliq needs taller line boxes; relax tight latin metrics */
+html[lang="ur"] .tracking-tight {
+  letter-spacing: 0;
+}
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3 {
+  line-height: 1.9;
+}
+html[lang="ur"] p {
+  line-height: 2.1;
+}
+
+/* Long Urdu compounds must wrap instead of forcing horizontal overflow */
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] p,
+html[lang="ur"] a,
+html[lang="ur"] button {
+  overflow-wrap: break-word;
+}
+
+/* ---------- Dye-inspired gradient utilities ---------- */
+
+.dye-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-cyanic-400),
+    var(--color-violet-400) 35%,
+    var(--color-magenta-400) 70%,
+    var(--color-amber-450)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dye-band {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-navy-500),
+    var(--color-violet-500),
+    var(--color-magenta-500),
+    var(--color-cyanic-400),
+    var(--color-amber-450)
+  );
+}
+
+/* Slowly panning gradient — "liquid colour mixing" surfaces */
+.dye-flow {
+  background-image: linear-gradient(
+    115deg,
+    var(--color-navy-700),
+    var(--color-violet-500),
+    var(--color-magenta-500),
+    var(--color-cyanic-400),
+    var(--color-violet-500),
+    var(--color-navy-700)
+  );
+  background-size: 300% 300%;
+  animation: dye-pan 9s ease-in-out infinite;
+}
+
+@keyframes dye-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Drifting blurred blobs — "dye powder in water" hero backdrop */
+@keyframes dye-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4rem, -2.5rem, 0) scale(1.15);
+  }
+  66% {
+    transform: translate3d(-2rem, 2rem, 0) scale(0.95);
+  }
+}
+
+@keyframes dye-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3.5rem, 3rem, 0) scale(1.2);
+  }
+}
+
+@keyframes dye-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(3rem, -3rem, 0) scale(0.9);
+  }
+}
+
+.animate-drift-a {
+  animation: dye-drift-a 18s ease-in-out infinite;
+}
+.animate-drift-b {
+  animation: dye-drift-b 22s ease-in-out infinite;
+}
+.animate-drift-c {
+  animation: dye-drift-c 26s ease-in-out infinite;
+}
+
+/* Gentle attention pulse for the floating WhatsApp button */
+@keyframes wa-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgb(37 211 102 / 0);
+  }
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse 2.6s ease-out infinite;
+}
+
+/* ---------- Scroll-reveal (IntersectionObserver adds .is-visible) ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Reduced motion: settle everything immediately ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .dye-flow,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-drift-c,
+  .animate-wa-pulse {
+    animation: none;
+  }
+}
